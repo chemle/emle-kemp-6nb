@@ -1,0 +1,39 @@
+10 ps (10000*0.001 ps) QMMM equilibration  100*0.001 = 0.1 ps/saved frame
+&cntrl 
+    imin           = 0,       !do MD                                                       
+    irest = 1, ntx = 5,       !no restart           
+    ntpr           = 100,     !save energy ever n steps 
+    ntwx           = 100,     !save coordinates ever n steps 
+    ntwr           = 100,     !save restrt file ever n steps 
+    nstlim         = 10000,   !number steps 
+    dt             = 0.001,   !stepsize in ps 
+    ioutfm         = 1,       !Binary output faster 
+    iwrap          = 1,       !Put Atoms back into Box                   
+    ntt            = 3, gamma_ln=1.0,        !Langevin thermostat
+    temp0          = 298,     !target temp 
+    ntp            = 1,       !pressure                                     
+    ntc = 1, ntf   = 1,       !no shake          
+    cut            = 8,       !e. static cutoff 
+    nmropt         = 1,       !Restraints  
+    ifqnt          = 1,       !Switch on QM/MM coupled potential
+/
+&qmmm 
+    qmmask = ':LIG|:177@CD,OE1,OE2,CG,HG1,HG2', 
+    qmcharge = -1, 
+    !writepdb = 1, !Saves QM region as PDB 
+    spin = 1, 
+    qm_theory = 'EXTERN',
+    qmshake = 0,
+    qmcut = 16,
+    !dftb_telec=100
+    qm_ewald=0
+/
+&orc
+  method='BLYP',
+  basis='6-31G*'
+/                      
+
+ &wt type='DUMPFREQ', istep1=1 /
+&wt type='END' /
+DISANG=rc2.0.RST
+DUMPAVE=rc2.0.rcs
